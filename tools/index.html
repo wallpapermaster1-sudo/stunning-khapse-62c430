@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallpaper Calculator — How Many Rolls Do I Need? | Wallpaper Masters</title>
+  <meta name="description" content="Use the Wallpaper Masters roll calculator to estimate how many rolls of wallpaper your wall needs. Enter your wall width, height and roll size for an instant estimate." />
+  <link rel="canonical" href="https://www.wallpapermasters.com.au/tools" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/" class="nav-brand" aria-label="Wallpaper Masters Home">
+    <img src="/wallpaper-masters-logo.png" alt="Wallpaper Masters Sydney Logo" />
+  </a>
+  <ul class="nav-menu" role="list">
+    <li><a href="/patterns">Patterns</a></li>
+    <li><a href="/gallery">Gallery</a></li>
+    <li><a href="/mural">Murals</a></li>
+    <li><a href="/tools" class="active">Tools</a></li>
+    <li><a href="/showroom">Showroom</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+  <a href="/contact" class="nav-quote">Free Quote</a>
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</nav>
+<div class="mobile-overlay" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <a href="/patterns">Patterns</a>
+  <a href="/gallery">Gallery</a>
+  <a href="/mural">Murals</a>
+  <a href="/tools">Tools</a>
+  <a href="/showroom">Showroom</a>
+  <a href="/about">About</a>
+  <a href="/contact">Free Quote</a>
+</div>
+
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <p class="section-label">Handy Tools</p>
+    <h1>Wallpaper Roll <em>Calculator</em></h1>
+    <p>Enter your wall dimensions for an instant estimate of how many rolls you'll need. For an exact measure and quote, just ask our team.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner calc">
+    <div class="calc-panel">
+      <div class="form-field">
+        <label for="wallWidth">Wall width (metres)</label>
+        <input type="number" id="wallWidth" min="0" step="0.1" value="4" inputmode="decimal" />
+      </div>
+      <div class="form-field">
+        <label for="wallHeight">Wall height (metres)</label>
+        <input type="number" id="wallHeight" min="0" step="0.1" value="2.7" inputmode="decimal" />
+      </div>
+      <div class="form-field">
+        <label for="rollWidth">Roll width (cm)</label>
+        <input type="number" id="rollWidth" min="1" step="1" value="53" inputmode="numeric" />
+      </div>
+      <div class="form-field">
+        <label for="rollLength">Roll length (metres)</label>
+        <input type="number" id="rollLength" min="1" step="0.5" value="10" inputmode="decimal" />
+      </div>
+      <div class="form-field">
+        <label for="repeat">Pattern repeat (cm) — optional</label>
+        <input type="number" id="repeat" min="0" step="1" value="0" inputmode="numeric" />
+      </div>
+      <button type="button" id="calcBtn" class="btn-fill" style="width:100%; justify-content:center;">Calculate</button>
+    </div>
+    <div class="calc-result">
+      <p class="section-label" style="color:var(--bronze-light);">Estimate</p>
+      <div class="calc-big" id="rollsOut">5</div>
+      <div class="calc-unit">Rolls Recommended</div>
+      <p class="calc-note" id="dropsOut">Based on 9 drops per wall.</p>
+      <p class="calc-note">This is a guide only and includes a small allowance for trimming. Pattern repeats, windows, doors and wastage can change the final amount. For an exact measure, <a href="/contact" style="color:var(--bronze-light);">request a free quote</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--mid">
+  <div class="section-inner">
+    <p class="section-label">Tips Before You Order</p>
+    <h2 class="section-heading">Measure Like a <em>Pro</em></h2>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg></div>
+        <h3>Measure Each Wall</h3>
+        <p>Measure walls separately rather than the whole room — it gives a more accurate roll count.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M4 4h16v16H4zM4 9h16"/></svg></div>
+        <h3>Mind the Repeat</h3>
+        <p>Large pattern repeats need extra paper to match seams — add the repeat above for a truer estimate.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20 7L9 18l-5-5"/></svg></div>
+        <h3>Order One Extra</h3>
+        <p>An extra roll from the same batch avoids colour differences on later repairs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-inner">
+    <h2>Want an Exact Measure?</h2>
+    <p>We'll measure your walls precisely and quote your full project for free.</p>
+    <div class="cta-buttons">
+      <a href="/contact" class="btn-dark">Get a Free Quote</a>
+      <a href="tel:+61413547040" class="btn-dark btn-dark--outline">Call 0413 547 040</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="/wallpaper-masters-logo.png" alt="Wallpaper Masters" />
+        <p><strong style="color: rgba(247,243,236,0.75);">Wallpaper Masters Pty Ltd</strong><br>Sydney's trusted wallpaper supplier and installer since 2006. Premium patterns, expert installation, and custom murals across greater Sydney.</p>
+        <p class="footer-abn">ABN: 25 491 108 839 &middot; Est. 2006</p>
+      </div>
+      <div class="footer-col"><h4>Services</h4><ul><li><a href="/patterns">Wallpaper Supply</a></li><li><a href="/installation">Installation</a></li><li><a href="/mural">Custom Murals</a></li><li><a href="/gallery">Gallery</a></li></ul></div>
+      <div class="footer-col"><h4>Company</h4><ul><li><a href="/about">About Us</a></li><li><a href="/showroom">Showroom</a></li><li><a href="/tools">Tools</a></li><li><a href="/contact">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="tel:+61413547040">Sydney — 0413 547 040 (Bruce)</a></li><li><a href="tel:+61413940235">Melbourne — 0413 940 235 (Jason)</a></li><li><a href="https://g.page/wallpapermasters" target="_blank" rel="noopener">Google Maps</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Wallpaper Masters Pty Ltd (Bruce Choi). All rights reserved.</span>
+      <span>ABN: 25 491 108 839 &middot; Kellyville Ridge NSW 2155 &middot; <a href="tel:+61413547040">0413 547 040</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="/site.js"></script>
+<script>
+  (function () {
+    var ids = ['wallWidth','wallHeight','rollWidth','rollLength','repeat'];
+    var rollsOut = document.getElementById('rollsOut');
+    var dropsOut = document.getElementById('dropsOut');
+    function num(id) { return parseFloat(document.getElementById(id).value) || 0; }
+    function calc() {
+      var w = num('wallWidth'), h = num('wallHeight');
+      var rw = num('rollWidth') / 100; // cm -> m
+      var rl = num('rollLength');
+      var repeat = num('repeat') / 100; // cm -> m
+      if (w <= 0 || h <= 0 || rw <= 0 || rl <= 0) { rollsOut.textContent = '0'; dropsOut.textContent = 'Enter your wall and roll sizes.'; return; }
+      var dropHeight = h + 0.1 + repeat; // trim allowance + one repeat per drop
+      var dropsNeeded = Math.ceil(w / rw);
+      var dropsPerRoll = Math.max(1, Math.floor(rl / dropHeight));
+      var rolls = Math.ceil(dropsNeeded / dropsPerRoll);
+      rollsOut.textContent = String(rolls);
+      dropsOut.textContent = 'Based on ' + dropsNeeded + ' drop' + (dropsNeeded === 1 ? '' : 's') + ' at ' + dropsPerRoll + ' per roll.';
+    }
+    ids.forEach(function (id) { document.getElementById(id).addEventListener('input', calc); });
+    document.getElementById('calcBtn').addEventListener('click', calc);
+    calc();
+  })();
+</script>
+</body>
+</html>
