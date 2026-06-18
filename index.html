@@ -19,15 +19,13 @@
   <meta property="og:description" content="Sydney's premium wallpaper supplier & installer since 2006. 2,000+ patterns, custom murals, 7-day showroom in Kellyville Ridge NSW. ABN: 25 491 108 839." />
   <meta property="og:url" content="https://www.wallpapermasters.com.au/" />
   <meta property="og:site_name" content="Wallpaper Masters" />
-  <meta property="og:image" content="https://www.wallpapermasters.com.au/logo.png" />
-  <meta property="og:image:width" content="800" />
-  <meta property="og:image:height" content="600" />
   <meta property="og:locale" content="en_AU" />
+  <meta property="og:image" content="images/wallpaper-masters-logo.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Wallpaper Masters Sydney | Supply, Installation & Showroom" />
   <meta name="twitter:description" content="Sydney's premium wallpaper supplier & installer since 2006. 2,000+ patterns, custom murals, Kellyville Ridge showroom open 7 days." />
-  <meta name="twitter:image" content="https://www.wallpapermasters.com.au/logo.png" />
+  <meta name="twitter:image" content="images/wallpaper-masters-logo.png" />
 
   <link rel="canonical" href="https://www.wallpapermasters.com.au/" />
 
@@ -39,8 +37,6 @@
     "alternateName": "Wallpaper Masters Sydney",
     "description": "Sydney's trusted wallpaper supply and professional installation company, established in 2006. Specialising in residential and commercial wallpaper, feature walls, and custom murals across Sydney NSW.",
     "url": "https://www.wallpapermasters.com.au",
-    "logo": "https://www.wallpapermasters.com.au/logo.png",
-    "image": "https://www.wallpapermasters.com.au/logo.png",
     "telephone": "+61413547040",
     "email": "info@wallpapermasters.com.au",
     "foundingDate": "2006",
@@ -71,21 +67,7 @@
     },
     "priceRange": "$$",
     "paymentAccepted": "Cash, Credit Card",
-    "currenciesAccepted": "AUD",
-    "sameAs": [
-      "https://www.google.com/maps?cid=WallpaperMastersSydney"
-    ],
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Wallpaper Services",
-      "itemListElement": [
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wallpaper Supply"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Professional Wallpaper Installation"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Custom Wallpaper Murals"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Feature Wall Design"}},
-        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial Wallpaper Installation"}}
-      ]
-    }
+    "currenciesAccepted": "AUD"
   }
   </script>
 
@@ -99,7 +81,7 @@
         "name": "What is Wallpaper Masters Sydney?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Wallpaper Masters Pty Ltd is a Sydney-based wallpaper supply and installation company established in 2006 by Bruce Choi. Located at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, we offer over 2,000 wallpaper patterns, professional installation across greater Sydney, and custom printed murals. ABN: 25 491 108 839."
+          "text": "Wallpaper Masters Pty Ltd is a Sydney and Melbourne-based wallpaper supply and installation company established in 2006 by Bruce Choi. Our Sydney showroom is at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, and our Melbourne showroom is at 93A Sayers Road, Williams Landing VIC 3027. We offer over 2,000 wallpaper patterns, professional installation, and custom printed murals. ABN: 25 491 108 839."
         }
       },
       {
@@ -115,7 +97,7 @@
         "name": "Where is the Wallpaper Masters showroom?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Our showroom is at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, open 7 days a week. We display over 2,000 wallpaper samples for you to view in person."
+          "text": "We have two showrooms: our Sydney showroom is at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, and our Melbourne showroom is at 93A Sayers Road, Williams Landing VIC 3027. Both display over 2,000 wallpaper samples for you to view in person."
         }
       },
       {
@@ -149,7 +131,7 @@
       --bronze-pale: #E0CBA8;
       --text-secondary: #7A7168;
       --white: #FEFDFB;
-      --nav-h: 76px;
+      --nav-h: 136px;
       --section-pad: clamp(72px, 10vw, 120px);
       --side-pad: clamp(24px, 5vw, 64px);
     }
@@ -165,7 +147,6 @@
       overflow-x: hidden;
     }
 
-    /* ── REVEAL ANIMATIONS ── */
     .reveal {
       opacity: 0;
       transform: translateY(32px);
@@ -180,7 +161,7 @@
     .reveal-delay-3 { transition-delay: 0.3s; }
     .reveal-delay-4 { transition-delay: 0.4s; }
 
-    /* ── NAVIGATION ── */
+    /* NAVIGATION */
     .site-nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       height: var(--nav-h);
@@ -188,13 +169,22 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 var(--side-pad);
+      padding: 8px var(--side-pad);
       transition: box-shadow 0.3s ease;
     }
     .site-nav.scrolled {
       box-shadow: 0 1px 0 rgba(166,135,93,0.15);
     }
-    .nav-brand img { height: 40px; display: block; }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .nav-logo {
+      height: 80px;
+      width: auto;
+      display: block;
+    }
     .nav-menu { display: flex; gap: 36px; list-style: none; }
     .nav-menu a {
       font-family: 'Outfit', sans-serif;
@@ -261,7 +251,7 @@
     .mobile-overlay.open a:nth-child(6) { transition-delay: 0.3s; }
     .mobile-overlay.open a:nth-child(7) { transition-delay: 0.35s; }
 
-    /* ── HERO ── */
+    /* HERO */
     .hero {
       margin-top: var(--nav-h);
       min-height: calc(100vh - var(--nav-h));
@@ -362,8 +352,9 @@
     }
     .hero-right::after {
       content: ''; position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(28,25,22,0.15) 0%, transparent 60%);
+      background: linear-gradient(135deg, rgba(166,135,93,0.28) 0%, rgba(28,25,22,0.32) 40%, rgba(247,243,236,0.12) 100%);
       pointer-events: none;
+      mix-blend-mode: multiply;
     }
     .hero-badge {
       position: absolute; bottom: 40px; left: 40px; z-index: 2;
@@ -384,7 +375,7 @@
       font-size: 14px; margin-bottom: 2px;
     }
 
-    /* ── SECTION SHARED ── */
+    /* SECTION SHARED */
     .section-label {
       font-family: 'Outfit', sans-serif;
       font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
@@ -403,7 +394,7 @@
     }
     .section-heading em { font-style: italic; color: var(--bronze); }
 
-    /* ── ABOUT ── */
+    /* ABOUT */
     .about {
       padding: var(--section-pad) var(--side-pad);
     }
@@ -441,19 +432,83 @@
     .about-visual {
       position: relative;
     }
-    .about-img-main {
-      width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block;
+
+    .about-slideshow {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3/4;
+      overflow: hidden;
     }
-    .about-img-accent {
-      position: absolute; bottom: -32px; right: -32px;
-      width: 55%; aspect-ratio: 1; object-fit: cover;
-      border: 6px solid var(--ivory);
-      box-shadow: 0 20px 60px rgba(28,25,22,0.12);
+    .about-slideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .about-slideshow img.slide-active {
+      opacity: 1;
+    }
+    .slideshow-dots {
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+    .slideshow-nav {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 2;
+    }
+    .slideshow-prev, .slideshow-next {
+      background: rgba(28,25,22,0.5);
+      border: none;
+      cursor: pointer;
+      color: var(--ivory);
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s ease;
+      padding: 0;
+    }
+    .slideshow-prev:hover, .slideshow-next:hover {
+      background: rgba(166,135,93,0.8);
+    }
+    .slideshow-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(247,243,236,0.4);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.3s ease, transform 0.3s ease;
+    }
+    .slideshow-dot.dot-active {
+      background: var(--bronze-light);
+      transform: scale(1.25);
+    }
+    .about-slideshow::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to top, rgba(28,25,22,0.3), transparent);
+      pointer-events: none;
+      z-index: 1;
     }
     .about-years-badge {
       position: absolute; top: 32px; left: -24px;
       background: var(--charcoal); padding: 24px;
       text-align: center;
+      z-index: 3;
     }
     .about-years-num {
       font-family: 'Playfair Display', serif;
@@ -466,7 +521,7 @@
       margin-top: 4px;
     }
 
-    /* ── SERVICES ── */
+    /* SERVICES */
     .services {
       background: var(--charcoal);
       padding: var(--section-pad) var(--side-pad);
@@ -533,7 +588,7 @@
     .service-link:hover { gap: 14px; }
     .service-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
 
-    /* ── WHY US ── */
+    /* WHY US */
     .why-us {
       padding: var(--section-pad) var(--side-pad);
     }
@@ -574,7 +629,7 @@
       font-weight: 300;
     }
 
-    /* ── AREAS ── */
+    /* AREAS */
     .areas {
       background: var(--ivory-mid);
       padding: var(--section-pad) var(--side-pad);
@@ -617,7 +672,7 @@
       color: var(--charcoal);
     }
 
-    /* ── REVIEWS ── */
+    /* REVIEWS */
     .reviews {
       padding: var(--section-pad) var(--side-pad);
     }
@@ -679,9 +734,8 @@
       letter-spacing: 0.06em;
     }
 
-    /* ── SHOWROOM ── */
+    /* SHOWROOM */
     .showroom {
-      background: var(--charcoal);
       overflow: hidden;
     }
     .showroom-inner {
@@ -729,12 +783,30 @@
     .showroom-info-val a:hover { color: var(--bronze-light); }
     .showroom-img-wrap {
       position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
     }
     .showroom-img-wrap img {
       width: 100%; height: 100%; object-fit: cover; display: block;
     }
+    .showroom-img-single {
+      grid-template-columns: 1fr;
+    }
+    .showroom-location {
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+    .showroom-location-alt {
+      background: var(--charcoal-mid);
+    }
+    .showroom-inner-reverse {
+      direction: rtl;
+    }
+    .showroom-inner-reverse > * {
+      direction: ltr;
+    }
 
-    /* ── FAQ ── */
+    /* FAQ */
     .faq {
       padding: var(--section-pad) var(--side-pad);
     }
@@ -791,7 +863,7 @@
     }
     .faq-item.open .faq-answer { max-height: 300px; }
 
-    /* ── CTA BAND ── */
+    /* CTA BAND */
     .cta {
       background: var(--bronze);
       padding: clamp(56px, 8vw, 96px) var(--side-pad);
@@ -837,7 +909,7 @@
       border-color: var(--charcoal); opacity: 1;
     }
 
-    /* ── FOOTER ── */
+    /* FOOTER */
     .site-footer {
       background: var(--charcoal-mid);
       padding: 72px var(--side-pad) 36px;
@@ -850,9 +922,11 @@
       display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
       gap: 48px; margin-bottom: 56px;
     }
-    .footer-brand img {
-      height: 36px; margin-bottom: 18px;
-      display: block;
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: rgba(247,243,236,0.75);
+      margin-bottom: 18px;
     }
     .footer-brand p {
       font-size: 13.5px; line-height: 1.8; max-width: 300px;
@@ -882,7 +956,7 @@
       color: rgba(247,243,236,0.35); text-decoration: none;
     }
 
-    /* ── RESPONSIVE ── */
+    /* RESPONSIVE */
     @media (max-width: 1024px) {
       .services-grid { grid-template-columns: 1fr; }
       .why-grid { grid-template-columns: repeat(2, 1fr); }
@@ -907,7 +981,6 @@
 
       .about-inner { grid-template-columns: 1fr; }
       .about-visual { order: -1; }
-      .about-img-accent { bottom: -20px; right: -16px; width: 45%; }
       .about-years-badge { left: -12px; top: 16px; padding: 18px; }
       .about-years-num { font-size: 36px; }
       .about-details { grid-template-columns: 1fr; }
@@ -918,7 +991,8 @@
       .reviews-grid { grid-template-columns: 1fr; }
 
       .showroom-inner { grid-template-columns: 1fr; }
-      .showroom-img-wrap { height: 300px; }
+      .showroom-inner-reverse { direction: ltr; }
+      .showroom-img-wrap { height: 400px; }
 
       .why-grid { grid-template-columns: 1fr; }
 
@@ -926,7 +1000,6 @@
       .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
     }
 
-    /* ── LOAD ANIMATION ── */
     @keyframes heroFadeIn {
       from { opacity: 0; transform: translateY(24px); }
       to { opacity: 1; transform: translateY(0); }
@@ -947,17 +1020,17 @@
 <!-- NAVIGATION -->
 <nav class="site-nav" aria-label="Main navigation">
   <a href="/" class="nav-brand" aria-label="Wallpaper Masters Home">
-    <img src="https://www.wallpapermasters.com.au/_next/image?url=%2Ftitle_logo_cream.png&w=640&q=75" alt="Wallpaper Masters Sydney Logo" />
+    <img src="images/wallpaper-masters-logo.png" alt="Wallpaper Masters" class="nav-logo" />
   </a>
   <ul class="nav-menu" role="list">
-    <li><a href="/patterns">Patterns</a></li>
-    <li><a href="/gallery">Gallery</a></li>
-    <li><a href="/mural">Murals</a></li>
+    <li><a href='/patterns'>Patterns</a></li>
+    <li><a href='/patterns'>Gallery</a></li>
+    <li><a href="/murals">Murals</a></li>
     <li><a href="/tools">Tools</a></li>
     <li><a href="/showroom">Showroom</a></li>
     <li><a href="/about">About</a></li>
   </ul>
-  <a href="/contact" class="nav-quote">Free Quote</a>
+  <a href="https://wa.me/61413547040" class="nav-quote" target="_blank" rel="noopener">Free Quote</a>
   <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
@@ -965,13 +1038,13 @@
 
 <!-- MOBILE OVERLAY -->
 <div class="mobile-overlay" id="mobileMenu" role="dialog" aria-label="Navigation menu">
-  <a href="/patterns">Patterns</a>
-  <a href="/gallery">Gallery</a>
-  <a href="/mural">Murals</a>
+  <a href='/patterns'>Patterns</a>
+  <a href='/patterns'>Gallery</a>
+  <a href="/murals">Murals</a>
   <a href="/tools">Tools</a>
   <a href="/showroom">Showroom</a>
   <a href="/about">About</a>
-  <a href="/contact">Free Quote</a>
+  <a href="tel:+61413547040">Free Quote</a>
 </div>
 
 <!-- HERO -->
@@ -984,11 +1057,11 @@
       Visit our Kellyville Ridge showroom, open seven days a week.
     </p>
     <div class="hero-actions">
-      <a href="/contact" class="btn-fill">
+      <a href="tel:+61413547040" class="btn-fill">
         Get a Free Quote
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
       </a>
-      <a href="/patterns" class="btn-ghost">Browse Patterns</a>
+      <a class='btn-ghost' href='/patterns'>Browse Patterns</a>
     </div>
     <div class="hero-metrics">
       <div class="hero-metric">
@@ -1007,8 +1080,8 @@
   </div>
   <div class="hero-right">
     <img
-      src="https://www.wallpapermasters.com.au/_next/image?url=%2Fmain_page%2Fhero%2F20230522_124212.jpg&w=3840&q=75"
-      alt="Wallpaper installation in a Sydney home by Wallpaper Masters"
+      src="images/wallpaper-master-bruce.png"
+      alt="Wallpaper Master Bruce – founder of Wallpaper Masters Sydney"
     />
     <div class="hero-badge">
       <div>
@@ -1060,12 +1133,34 @@
       </div>
     </div>
     <div class="about-visual reveal reveal-delay-2">
-      <img
-        class="about-img-main"
-        src="https://www.wallpapermasters.com.au/_next/image?url=%2Fmain_page%2Finstallation%2F20250106_135648.jpg&w=1200&q=75"
-        alt="Wallpaper Masters professional installation team at work in a Sydney home"
-        loading="lazy"
-      />
+      <div class="about-slideshow">
+        <img class="slide-active" src="images/bedroom1.jpg" alt="Bedroom wallpaper installation by Wallpaper Masters" loading="lazy" />
+        <img src="images/cherry-blossom.jpg" alt="Cherry blossom wallpaper by Wallpaper Masters" loading="lazy" />
+        <img src="images/fireplace1.jpg" alt="Fireplace feature wall wallpaper by Wallpaper Masters" loading="lazy" />
+        <img src="images/hallway2.jpg" alt="Hallway wallpaper installation by Wallpaper Masters" loading="lazy" />
+        <img src="images/livingroom1.jpg" alt="Living room wallpaper by Wallpaper Masters" loading="lazy" />
+        <img src="images/livingroom3.png" alt="Modern living room wallpaper by Wallpaper Masters" loading="lazy" />
+        <img src="images/shop1.jpg" alt="Wallpaper Masters showroom display" loading="lazy" />
+        <img src="images/tv-back.jpg" alt="TV feature wall wallpaper by Wallpaper Masters" loading="lazy" />
+        <div class="slideshow-nav">
+          <button class="slideshow-prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div class="slideshow-dots">
+            <button class="slideshow-dot dot-active" aria-label="Slide 1"></button>
+            <button class="slideshow-dot" aria-label="Slide 2"></button>
+            <button class="slideshow-dot" aria-label="Slide 3"></button>
+            <button class="slideshow-dot" aria-label="Slide 4"></button>
+            <button class="slideshow-dot" aria-label="Slide 5"></button>
+            <button class="slideshow-dot" aria-label="Slide 6"></button>
+            <button class="slideshow-dot" aria-label="Slide 7"></button>
+            <button class="slideshow-dot" aria-label="Slide 8"></button>
+          </div>
+          <button class="slideshow-next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </div>
       <div class="about-years-badge">
         <div class="about-years-num">18+</div>
         <div class="about-years-text">Years in Sydney</div>
@@ -1094,7 +1189,7 @@
           geometrics, classic prints, textured finishes, botanical designs &mdash; sourced from leading
           suppliers. Best prices guaranteed.
         </p>
-        <a href="/patterns" class="service-link" itemprop="url">
+        <a class='service-link' href='/patterns' itemprop='url'>
           Browse Patterns
           <svg viewBox="0 0 16 16" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
@@ -1115,7 +1210,7 @@
           entire homes, and commercial projects. We handle prep, hanging, and clean-up across all
           Sydney suburbs.
         </p>
-        <a href="/gallery" class="service-link" itemprop="url">
+        <a class='service-link' href='/patterns' itemprop='url'>
           See Our Work
           <svg viewBox="0 0 16 16" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
@@ -1133,7 +1228,7 @@
           exact wall dimensions using any image, artwork, or design. Perfect for homes, nurseries,
           offices, and hospitality venues.
         </p>
-        <a href="/mural" class="service-link" itemprop="url">
+        <a href="/murals" class="service-link" itemprop="url">
           Explore Murals
           <svg viewBox="0 0 16 16" stroke-width="1.5" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
         </a>
@@ -1269,62 +1364,113 @@
 </section>
 
 <!-- SHOWROOM -->
-<section class="showroom" id="showroom" itemscope itemtype="https://schema.org/Store">
-  <div class="showroom-inner">
-    <div class="showroom-content reveal">
-      <p class="section-label">Visit Us in Person</p>
-      <h2 class="section-heading">Kellyville Ridge Showroom</h2>
-      <p class="showroom-desc" itemprop="description">
-        Experience the full Wallpaper Masters collection in person. With over 2,000 samples on display,
-        you can touch, compare, and choose your perfect wallpaper with expert guidance from Bruce and the team.
-      </p>
-      <div class="showroom-info">
-        <div class="showroom-info-row">
-          <div class="showroom-info-icon">
-            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-              <circle cx="12" cy="10" r="3"/>
-            </svg>
+<section class="showroom" id="showroom">
+  <!-- Kellyville Ridge Sydney -->
+  <div class="showroom-location" itemscope itemtype="https://schema.org/Store">
+    <div class="showroom-inner">
+      <div class="showroom-content reveal">
+        <p class="section-label">Visit Us in Person</p>
+        <h2 class="section-heading">Kellyville Ridge Sydney Showroom</h2>
+        <p class="showroom-desc" itemprop="description">
+          Experience the full Wallpaper Masters collection in person. With over 2,000 samples on display,
+          you can touch, compare, and choose your perfect wallpaper with expert guidance from Bruce and the team.
+        </p>
+        <div class="showroom-info">
+          <div class="showroom-info-row">
+            <div class="showroom-info-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="showroom-info-label">Address</div>
+              <div class="showroom-info-val" itemprop="address">1 Vinegar Hill Rd, Kellyville Ridge NSW 2155</div>
+            </div>
           </div>
-          <div>
-            <div class="showroom-info-label">Address</div>
-            <div class="showroom-info-val" itemprop="address">1 Vinegar Hill Rd, Kellyville Ridge NSW 2155</div>
+          <div class="showroom-info-row">
+            <div class="showroom-info-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="showroom-info-label">Phone</div>
+              <div class="showroom-info-val">
+                <a href="tel:+61413547040" itemprop="telephone">0413 547 040 (Bruce)</a>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="showroom-info-row">
-          <div class="showroom-info-icon">
-            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="showroom-info-label">Phone</div>
-            <div class="showroom-info-val">
-              <a href="tel:+61413547040" itemprop="telephone">0413 547 040 (Bruce)</a>
+          <div class="showroom-info-row">
+            <div class="showroom-info-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+            </div>
+            <div>
+              <div class="showroom-info-label">Opening Hours</div>
+              <div class="showroom-info-val" itemprop="openingHours">Weekday 2 pm &ndash; 5 pm &middot; Book for open<br>Weekend 10 am &ndash; 5 pm &middot; No booking required</div>
             </div>
           </div>
         </div>
-        <div class="showroom-info-row">
-          <div class="showroom-info-icon">
-            <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"/>
-              <polyline points="12 6 12 12 16 14"/>
-            </svg>
+      </div>
+      <div class="showroom-img-wrap showroom-img-single">
+        <img
+          src="images/kellyville-ridge-showroom.jpg"
+          alt="Wallpaper Masters Kellyville Ridge Sydney Showroom"
+          itemprop="image"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Williams Landing Melbourne -->
+  <div class="showroom-location showroom-location-alt" itemscope itemtype="https://schema.org/Store">
+    <div class="showroom-inner showroom-inner-reverse">
+      <div class="showroom-img-wrap showroom-img-single">
+        <img
+          src="images/williams-landing-showroom.jpg"
+          alt="Wallpaper Masters Williams Landing Melbourne Showroom"
+          itemprop="image"
+          loading="lazy"
+        />
+      </div>
+      <div class="showroom-content reveal">
+        <p class="section-label">Now in Melbourne</p>
+        <h2 class="section-heading">Williams Landing Melbourne Showroom</h2>
+        <p class="showroom-desc" itemprop="description">
+          Wallpaper Masters is now serving Melbourne! Visit our new Williams Landing showroom for premium wallpaper supply and professional installation across greater Melbourne.
+        </p>
+        <div class="showroom-info">
+          <div class="showroom-info-row">
+            <div class="showroom-info-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <div class="showroom-info-label">Address</div>
+              <div class="showroom-info-val" itemprop="address">93A Sayers Road, Williams Landing VIC 3027</div>
+            </div>
           </div>
-          <div>
-            <div class="showroom-info-label">Opening Hours</div>
-            <div class="showroom-info-val" itemprop="openingHours">Open 7 days a week &middot; 9 am &ndash; 5 pm</div>
+          <div class="showroom-info-row">
+            <div class="showroom-info-icon">
+              <svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="showroom-info-label">Phone</div>
+              <div class="showroom-info-val">
+                <a href="tel:+61413940235" itemprop="telephone">0413 940 235 (Jason Jang)</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    <div class="showroom-img-wrap">
-      <img
-        src="https://www.wallpapermasters.com.au/_next/image?url=%2Fmain_page%2Fvisit%2Fshowroom.jpg&w=1200&q=75"
-        alt="Wallpaper Masters showroom interior at Kellyville Ridge NSW displaying 2000+ wallpaper samples"
-        itemprop="image"
-        loading="lazy"
-      />
     </div>
   </div>
 </section>
@@ -1339,19 +1485,19 @@
     <div class="faq-list reveal reveal-delay-1" itemscope itemtype="https://schema.org/FAQPage">
 
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+        <button class="faq-trigger" aria-expanded="false">
           <span itemprop="name">What is Wallpaper Masters and where are you located?</span>
           <span class="faq-toggle-icon" aria-hidden="true">
             <svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
           </span>
         </button>
         <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-          <p class="faq-answer-inner" itemprop="text">Wallpaper Masters Pty Ltd (ABN: 25 491 108 839) is a Sydney-based wallpaper supply and installation company founded by Bruce Choi in 2006. Our showroom is at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, open 7 days a week. We supply and install wallpaper across all greater Sydney suburbs.</p>
+          <p class="faq-answer-inner" itemprop="text">Wallpaper Masters Pty Ltd (ABN: 25 491 108 839) is a Sydney and Melbourne-based wallpaper supply and installation company founded by Bruce Choi in 2006. Our Sydney showroom is at 1 Vinegar Hill Rd, Kellyville Ridge NSW 2155, open 7 days a week. Our Melbourne showroom is at 93A Sayers Road, Williams Landing VIC 3027. We supply and install wallpaper across greater Sydney and Melbourne.</p>
         </div>
       </div>
 
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+        <button class="faq-trigger" aria-expanded="false">
           <span itemprop="name">Do you install wallpaper across all Sydney suburbs?</span>
           <span class="faq-toggle-icon" aria-hidden="true">
             <svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
@@ -1363,19 +1509,19 @@
       </div>
 
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+        <button class="faq-trigger" aria-expanded="false">
           <span itemprop="name">How many wallpaper patterns does Wallpaper Masters carry?</span>
           <span class="faq-toggle-icon" aria-hidden="true">
             <svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
           </span>
         </button>
         <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-          <p class="faq-answer-inner" itemprop="text">We have over 2,000 wallpaper patterns on display at our Kellyville Ridge showroom, including modern geometrics, classic designs, botanical prints, textured finishes, and more. A selection is also available to browse online at wallpapermasters.com.au/patterns.</p>
+          <p class="faq-answer-inner" itemprop="text">We have over 2,000 wallpaper patterns on display at our Kellyville Ridge showroom, including modern geometrics, classic designs, botanical prints, textured finishes, and more.</p>
         </div>
       </div>
 
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+        <button class="faq-trigger" aria-expanded="false">
           <span itemprop="name">Does Wallpaper Masters do custom wallpaper murals?</span>
           <span class="faq-toggle-icon" aria-hidden="true">
             <svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
@@ -1387,14 +1533,14 @@
       </div>
 
       <div class="faq-item" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
-        <button class="faq-trigger" aria-expanded="false" onclick="toggleFaq(this)">
+        <button class="faq-trigger" aria-expanded="false">
           <span itemprop="name">How quickly can you provide a quote and complete installation?</span>
           <span class="faq-toggle-icon" aria-hidden="true">
             <svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg>
           </span>
         </button>
         <div class="faq-answer" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-          <p class="faq-answer-inner" itemprop="text">We typically respond to quote requests within a few hours. For most residential jobs, we can complete the full process &mdash; quote, supply, and installation &mdash; within one week. Contact Bruce directly on 0413 547 040 or use the online enquiry form for a fast response.</p>
+          <p class="faq-answer-inner" itemprop="text">We typically respond to quote requests within a few hours. For most residential jobs, we can complete the full process &mdash; quote, supply, and installation &mdash; within one week. Contact Bruce directly on 0413 547 040 for a fast response.</p>
         </div>
       </div>
 
@@ -1408,7 +1554,7 @@
     <h2>Ready to Transform Your Space?</h2>
     <p>Visit our Kellyville Ridge showroom or get a free quote today. Open 7 days.</p>
     <div class="cta-buttons">
-      <a href="/contact" class="btn-dark">Get a Free Quote</a>
+      <a href="tel:+61413547040" class="btn-dark">Get a Free Quote</a>
       <a href="tel:+61413547040" class="btn-dark btn-dark--outline">Call 0413 547 040</a>
     </div>
   </div>
@@ -1419,7 +1565,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <img src="https://www.wallpapermasters.com.au/_next/image?url=%2Ftitle_logo_cream.png&w=640&q=75" alt="Wallpaper Masters" />
+        <div class="footer-brand-name">Wallpaper Masters</div>
         <p>
           <strong style="color: rgba(247,243,236,0.75);">Wallpaper Masters Pty Ltd</strong><br>
           Sydney's trusted wallpaper supplier and installer since 2006. Premium patterns, expert installation,
@@ -1430,10 +1576,11 @@
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="/patterns">Wallpaper Supply</a></li>
-          <li><a href="/installation">Installation</a></li>
-          <li><a href="/mural">Custom Murals</a></li>
-          <li><a href="/gallery">Gallery</a></li>
+          <li><a href='/patterns'>Wallpaper Supply</a></li>
+          <li><a href='/patterns'>Installation</a></li>
+          <li><a href="/murals">Custom Murals</a></li>
+          <li><a href="/tools">Installation Tools</a></li>
+          <li><a href='/patterns'>Gallery</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -1441,16 +1588,18 @@
         <ul>
           <li><a href="/about">About Us</a></li>
           <li><a href="/showroom">Showroom</a></li>
-          <li><a href="/tools">Tools</a></li>
-          <li><a href="/contact">Contact</a></li>
+          <li><a href="tel:+61413547040">Contact</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:+61413547040">0413 547 040</a></li>
-          <li><a href="https://g.page/wallpapermasters" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><strong style="color: rgba(247,243,236,0.6); font-size: 10.5px; letter-spacing: 0.1em;">SYDNEY</strong></li>
+          <li><a href="tel:+61413547040">0413 547 040 (Bruce)</a></li>
           <li><a href="/showroom">1 Vinegar Hill Rd<br>Kellyville Ridge NSW 2155</a></li>
+          <li style="margin-top: 12px;"><strong style="color: rgba(247,243,236,0.6); font-size: 10.5px; letter-spacing: 0.1em;">MELBOURNE</strong></li>
+          <li><a href="tel:+61413940235">0413 940 235 (Jason)</a></li>
+          <li><a href="/showroom">93A Sayers Road<br>Williams Landing VIC 3027</a></li>
         </ul>
       </div>
     </div>
@@ -1471,6 +1620,7 @@
   }
 
   document.querySelectorAll('.faq-trigger').forEach(function(btn) {
+    btn.addEventListener('click', function() { toggleFaq(btn); });
     btn.addEventListener('keydown', function(e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFaq(btn); }
     });
@@ -1495,9 +1645,8 @@
   });
 
   var nav = document.querySelector('.site-nav');
-  var scrollThreshold = 20;
   window.addEventListener('scroll', function() {
-    if (window.scrollY > scrollThreshold) { nav.classList.add('scrolled'); }
+    if (window.scrollY > 20) { nav.classList.add('scrolled'); }
     else { nav.classList.remove('scrolled'); }
   }, { passive: true });
 
@@ -1513,6 +1662,40 @@
   document.querySelectorAll('.reveal').forEach(function(el) {
     revealObserver.observe(el);
   });
+
+  (function() {
+    var slideshow = document.querySelector('.about-slideshow');
+    if (!slideshow) return;
+    var slides = slideshow.querySelectorAll('img');
+    var dots = slideshow.querySelectorAll('.slideshow-dot');
+    var prevBtn = slideshow.querySelector('.slideshow-prev');
+    var nextBtn = slideshow.querySelector('.slideshow-next');
+    var current = 0;
+    var total = slides.length;
+    var interval = 4000;
+
+    function goTo(idx) {
+      slides[current].classList.remove('slide-active');
+      dots[current].classList.remove('dot-active');
+      current = ((idx % total) + total) % total;
+      slides[current].classList.add('slide-active');
+      dots[current].classList.add('dot-active');
+    }
+
+    var timer = setInterval(function() { goTo(current + 1); }, interval);
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(function() { goTo(current + 1); }, interval);
+    }
+
+    dots.forEach(function(dot, i) {
+      dot.addEventListener('click', function() { resetTimer(); goTo(i); });
+    });
+
+    if (prevBtn) prevBtn.addEventListener('click', function() { resetTimer(); goTo(current - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function() { resetTimer(); goTo(current + 1); });
+  })();
 </script>
 
 </body>

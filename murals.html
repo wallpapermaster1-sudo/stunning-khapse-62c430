@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <title>Custom Wallpaper & Murals | Printed in Sydney | Wallpaper Masters</title>
+
+  <meta name="description" content="Wallpaper Masters – custom-printed wallpapers and murals specialist in Australia. Eco-friendly water-based inks, free shipping Australia-wide, easy peel & stick and paste-the-wall designs, printed in Sydney. Over 2,000 patterns and fully custom murals." />
+  <meta name="keywords" content="custom wallpaper Sydney, wallpaper murals, peel and stick wallpaper, paste the wall wallpaper, botanical wallpaper, custom printed murals, removable wallpaper, designer wallpaper Australia, Wallpaper Masters" />
+  <meta name="author" content="Wallpaper Masters Pty Ltd" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Custom Wallpaper & Murals | Printed in Sydney | Wallpaper Masters" />
+  <meta property="og:description" content="Custom-printed wallpapers and murals, made in Sydney. Eco-friendly inks, free Australian shipping, easy to install." />
+  <meta property="og:url" content="https://www.wallpapermasters.com.au/murals" />
+  <meta property="og:site_name" content="Wallpaper Masters" />
+  <meta property="og:locale" content="en_AU" />
+  <meta property="og:image" content="images/murals/asian-angel-1.jpg" />
+
+  <link rel="canonical" href="https://www.wallpapermasters.com.au/murals" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory: #F7F3EC;
+      --ivory-mid: #EDE8DF;
+      --ivory-dark: #DDD6C9;
+      --charcoal: #1C1916;
+      --charcoal-mid: #2A2622;
+      --charcoal-light: #3D3831;
+      --bronze: #A6875D;
+      --bronze-light: #C9AB7C;
+      --bronze-pale: #E0CBA8;
+      --text-secondary: #7A7168;
+      --white: #FEFDFB;
+      --nav-h: 136px;
+      --section-pad: clamp(72px, 10vw, 120px);
+      --side-pad: clamp(24px, 5vw, 64px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* PROMO BAR */
+    .promo-bar {
+      background: var(--charcoal);
+      color: var(--ivory);
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      padding: 9px 16px;
+      font-weight: 400;
+    }
+    .promo-bar strong { color: var(--bronze-light); font-weight: 600; }
+
+    /* NAVIGATION */
+    .site-nav {
+      position: sticky; top: 0; left: 0; right: 0; z-index: 100;
+      height: var(--nav-h);
+      background: rgba(247,243,236,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px var(--side-pad);
+      transition: box-shadow 0.3s ease;
+    }
+    .site-nav.scrolled { box-shadow: 0 1px 0 rgba(166,135,93,0.15); }
+    .nav-brand { display: flex; align-items: center; text-decoration: none; }
+    .nav-logo { height: 80px; width: auto; display: block; }
+    .nav-menu { display: flex; gap: 36px; list-style: none; }
+    .nav-menu a {
+      font-family: 'Outfit', sans-serif;
+      font-size: 12.5px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--charcoal-light);
+      text-decoration: none; position: relative;
+      transition: color 0.25s ease;
+    }
+    .nav-menu a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 1px; background: var(--bronze);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-menu a:hover { color: var(--bronze); }
+    .nav-menu a:hover::after { width: 100%; }
+    .nav-menu a.active { color: var(--bronze); }
+    .nav-menu a.active::after { width: 100%; }
+    .nav-quote {
+      font-family: 'Outfit', sans-serif;
+      background: var(--charcoal); color: var(--ivory);
+      padding: 11px 26px; font-size: 12px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.3s ease;
+    }
+    .nav-quote:hover { background: var(--bronze); color: var(--charcoal); }
+    .nav-hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 32px; height: 24px; position: relative; z-index: 110;
+    }
+    .nav-hamburger span {
+      display: block; width: 100%; height: 2px;
+      background: var(--charcoal); position: absolute; left: 0;
+      transition: all 0.3s ease;
+    }
+    .nav-hamburger span:nth-child(1) { top: 0; }
+    .nav-hamburger span:nth-child(2) { top: 11px; }
+    .nav-hamburger span:nth-child(3) { top: 22px; }
+    .nav-hamburger.active span:nth-child(1) { top: 11px; transform: rotate(45deg); }
+    .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.active span:nth-child(3) { top: 11px; transform: rotate(-45deg); }
+    .mobile-overlay {
+      display: none; position: fixed; inset: 0; z-index: 105;
+      background: rgba(247,243,236,0.98);
+      backdrop-filter: blur(20px);
+      flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+    }
+    .mobile-overlay.open { display: flex; }
+    .mobile-overlay a {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: var(--charcoal); text-decoration: none;
+      font-weight: 400; letter-spacing: 0.02em;
+    }
+    .mobile-overlay a:hover { color: var(--bronze); }
+
+    /* SECTION SHARED */
+    .wrap { max-width: 1280px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--bronze);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-label::before { content: ''; display: block; width: 32px; height: 1px; background: var(--bronze); }
+    .section-label.center { justify-content: center; }
+    .section-label.center::before { display: none; }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 52px); font-weight: 400;
+      line-height: 1.12; letter-spacing: -0.01em;
+    }
+    .section-heading em { font-style: italic; color: var(--bronze); }
+
+    /* HERO */
+    .m-hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 560px; overflow: hidden;
+    }
+    .m-hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(48px, 7vw, 96px) var(--side-pad);
+    }
+    .m-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 5vw, 64px); font-weight: 400;
+      line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 24px;
+    }
+    .m-hero h1 em { font-style: italic; color: var(--bronze); }
+    .m-hero p { color: var(--text-secondary); max-width: 460px; margin-bottom: 18px; font-weight: 300; line-height: 1.8; }
+    .m-hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+    .btn-fill {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--charcoal); color: var(--ivory);
+      padding: 15px 34px; font-size: 12.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.35s ease; font-family: 'Outfit', sans-serif;
+    }
+    .btn-fill:hover { background: var(--bronze); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: transparent; color: var(--charcoal);
+      border: 1.5px solid var(--ivory-dark);
+      padding: 14px 34px; font-size: 12.5px; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      text-decoration: none; transition: all 0.35s ease; font-family: 'Outfit', sans-serif;
+    }
+    .btn-ghost:hover { border-color: var(--bronze); color: var(--bronze); }
+    .m-hero-right { position: relative; overflow: hidden; min-height: 360px; }
+    .m-hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* FEATURE STRIP */
+    .features {
+      background: var(--charcoal);
+      padding: 44px var(--side-pad);
+    }
+    .features-grid {
+      max-width: 1280px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px;
+    }
+    .feature {
+      display: flex; align-items: center; gap: 16px;
+      color: var(--ivory);
+    }
+    .feature-icon {
+      flex-shrink: 0; width: 46px; height: 46px;
+      border: 1px solid rgba(166,135,93,0.4);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-icon svg { width: 22px; height: 22px; stroke: var(--bronze-light); fill: none; }
+    .feature-title { font-size: 14px; font-weight: 600; color: var(--ivory); }
+    .feature-sub { font-size: 12.5px; color: rgba(247,243,236,0.5); font-weight: 300; }
+
+    /* INTRO */
+    .intro { padding: var(--section-pad) var(--side-pad); text-align: center; }
+    .intro .wrap { max-width: 860px; }
+    .intro p { color: var(--text-secondary); margin-top: 22px; font-weight: 300; font-size: 17px; line-height: 1.85; }
+
+    /* COLLECTIONS */
+    .collections { padding: 0 var(--side-pad) var(--section-pad); }
+    .collections-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 48px;
+    }
+    .collection-card {
+      position: relative; display: block; overflow: hidden;
+      aspect-ratio: 3/4; text-decoration: none;
+    }
+    .collection-card img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .collection-card:hover img { transform: scale(1.06); }
+    .collection-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(28,25,22,0.7) 0%, rgba(28,25,22,0.05) 55%);
+    }
+    .collection-label {
+      position: absolute; left: 24px; bottom: 22px; z-index: 2;
+      color: var(--ivory);
+      font-family: 'Playfair Display', serif; font-size: 22px;
+    }
+    .collection-label span {
+      display: block; font-family: 'Outfit', sans-serif;
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--bronze-light); margin-top: 4px; font-weight: 500;
+    }
+
+    /* PRODUCTS */
+    .products { padding: var(--section-pad) var(--side-pad); background: var(--ivory-mid); }
+    .products-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 48px; }
+    .products-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .product-card { background: var(--white); text-decoration: none; display: block; transition: box-shadow 0.35s ease, transform 0.35s ease; }
+    .product-card:hover { box-shadow: 0 18px 48px rgba(28,25,22,0.08); transform: translateY(-4px); }
+    .product-img { position: relative; aspect-ratio: 1/1; overflow: hidden; }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.5s ease; }
+    .product-img img.product-img-hover { position: absolute; inset: 0; opacity: 0; }
+    .product-card:hover .product-img-hover { opacity: 1; }
+    .product-info { padding: 20px 20px 24px; }
+    .product-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--charcoal); line-height: 1.3; }
+    .product-price { margin-top: 8px; font-size: 13px; color: var(--text-secondary); letter-spacing: 0.04em; }
+    .product-price strong { color: var(--bronze); font-weight: 600; }
+
+    /* FEATURE BAND (botanical) */
+    .band { display: grid; grid-template-columns: 1fr 1fr; min-height: 520px; }
+    .band-img { overflow: hidden; }
+    .band-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .band-text { display: flex; flex-direction: column; justify-content: center; padding: var(--section-pad) var(--side-pad); }
+    .band-text p { color: var(--text-secondary); margin-top: 22px; font-weight: 300; line-height: 1.8; max-width: 440px; }
+
+    /* TRADE */
+    .trade { background: var(--charcoal); padding: var(--section-pad) var(--side-pad); color: var(--ivory); }
+    .trade-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px,6vw,80px); align-items: center; }
+    .trade .section-label { color: var(--bronze-light); }
+    .trade .section-label::before { background: var(--bronze-light); }
+    .trade h2 { color: var(--ivory); }
+    .trade-lead { color: rgba(247,243,236,0.6); margin-top: 22px; font-weight: 300; line-height: 1.8; }
+    .trade-benefits { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+    .trade-benefits li { display: flex; gap: 12px; align-items: flex-start; font-size: 14.5px; color: rgba(247,243,236,0.8); font-weight: 300; }
+    .trade-benefits svg { flex-shrink: 0; width: 18px; height: 18px; stroke: var(--bronze-light); fill: none; margin-top: 3px; }
+
+    /* CUSTOM DESIGN */
+    .custom { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
+    .custom-img { overflow: hidden; }
+    .custom-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .custom-text { display: flex; flex-direction: column; justify-content: center; padding: var(--section-pad) var(--side-pad); background: var(--ivory-mid); }
+    .custom-text p { color: var(--text-secondary); margin-top: 22px; font-weight: 300; line-height: 1.8; max-width: 440px; }
+    .custom-text .btn-fill { margin-top: 30px; align-self: flex-start; }
+
+    /* PERSONALISE / GUIDES */
+    .guides { padding: var(--section-pad) var(--side-pad); }
+    .guides-head { text-align: center; margin-bottom: 56px; }
+    .guides-head .section-label { justify-content: center; }
+    .guides-head .section-label::before { display: none; }
+    .guides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .guide-card { position: relative; overflow: hidden; aspect-ratio: 16/9; text-decoration: none; }
+    .guide-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.22,1,0.36,1); }
+    .guide-card:hover img { transform: scale(1.05); }
+    .guide-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(28,25,22,0.78), rgba(28,25,22,0.1)); }
+    .guide-caption { position: absolute; left: 28px; bottom: 24px; z-index: 2; color: var(--ivory); max-width: 80%; }
+    .guide-caption h3 { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 400; margin-bottom: 6px; }
+    .guide-caption p { font-size: 13.5px; color: rgba(247,243,236,0.75); font-weight: 300; }
+
+    /* GRAM */
+    .gram { padding: 0 var(--side-pad) var(--section-pad); text-align: center; }
+    .gram-head { margin-bottom: 40px; }
+    .gram-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+    .gram-grid img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; transition: opacity 0.3s ease; }
+    .gram-grid a { position: relative; overflow: hidden; }
+    .gram-grid a:hover img { opacity: 0.82; }
+
+    /* FAQ */
+    .faq { padding: var(--section-pad) var(--side-pad); background: var(--ivory-mid); }
+    .faq-inner { max-width: 800px; margin: 0 auto; }
+    .faq-header { text-align: center; margin-bottom: 48px; }
+    .faq-header .section-label { justify-content: center; }
+    .faq-header .section-label::before { display: none; }
+    .faq-list { border-top: 1px solid var(--ivory-dark); }
+    .faq-item { border-bottom: 1px solid var(--ivory-dark); }
+    .faq-trigger {
+      width: 100%; background: none; border: none; cursor: pointer;
+      font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; color: var(--charcoal);
+      padding: 26px 0; text-align: left;
+      display: flex; justify-content: space-between; align-items: center; gap: 20px;
+      transition: color 0.2s ease;
+    }
+    .faq-trigger:hover { color: var(--bronze); }
+    .faq-toggle-icon { flex-shrink: 0; width: 28px; height: 28px; border: 1px solid var(--ivory-dark); display: flex; align-items: center; justify-content: center; transition: all 0.3s ease; }
+    .faq-toggle-icon svg { width: 12px; height: 12px; stroke: var(--charcoal); transition: transform 0.3s ease; }
+    .faq-item.open .faq-toggle-icon { background: var(--charcoal); border-color: var(--charcoal); }
+    .faq-item.open .faq-toggle-icon svg { stroke: var(--ivory); transform: rotate(45deg); }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .faq-answer-inner { padding-bottom: 26px; font-size: 15px; color: var(--text-secondary); line-height: 1.8; font-weight: 300; }
+    .faq-item.open .faq-answer { max-height: 360px; }
+
+    /* NEWSLETTER */
+    .newsletter { background: var(--bronze); padding: clamp(56px,8vw,96px) var(--side-pad); text-align: center; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; }
+    .newsletter h2 { font-family: 'Playfair Display', serif; font-size: clamp(30px,4vw,48px); font-weight: 400; color: var(--charcoal); margin-bottom: 14px; }
+    .newsletter p { color: rgba(28,25,22,0.65); margin-bottom: 32px; font-weight: 300; }
+    .newsletter-form { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .newsletter-form input {
+      flex: 1 1 280px; max-width: 340px; padding: 15px 20px;
+      border: 1.5px solid rgba(28,25,22,0.25); background: var(--ivory);
+      font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--charcoal);
+    }
+    .newsletter-form input:focus { outline: none; border-color: var(--charcoal); }
+    .newsletter-form button {
+      background: var(--charcoal); color: var(--ivory); border: none; cursor: pointer;
+      padding: 15px 32px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; font-family: 'Outfit', sans-serif; transition: opacity 0.3s ease;
+    }
+    .newsletter-form button:hover { opacity: 0.85; }
+
+    /* FOOTER */
+    .site-footer { background: var(--charcoal-mid); padding: 72px var(--side-pad) 36px; color: rgba(247,243,236,0.45); }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 18px; color: rgba(247,243,236,0.75); margin-bottom: 18px; }
+    .footer-brand p { font-size: 13.5px; line-height: 1.8; max-width: 300px; font-weight: 300; }
+    .footer-abn { font-size: 11.5px; margin-top: 14px; color: rgba(247,243,236,0.25); }
+    .footer-col h4 { font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,243,236,0.7); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col a { font-size: 13.5px; color: rgba(247,243,236,0.4); text-decoration: none; transition: color 0.2s; font-weight: 300; }
+    .footer-col a:hover { color: var(--bronze-light); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding-top: 28px; font-size: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-bottom a { color: rgba(247,243,236,0.35); text-decoration: none; }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+      .collections-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: repeat(2, 1fr); }
+      .trade-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+    @media (max-width: 768px) {
+      .nav-menu, .nav-quote { display: none; }
+      .nav-hamburger { display: block; }
+      .m-hero { grid-template-columns: 1fr; }
+      .m-hero-left { order: 2; padding: 48px var(--side-pad); }
+      .m-hero-right { order: 1; height: 46vh; min-height: 300px; }
+      .features-grid { grid-template-columns: 1fr; }
+      .band, .custom { grid-template-columns: 1fr; }
+      .band-img, .custom-img { height: 320px; }
+      .guides-grid { grid-template-columns: 1fr; }
+      .gram-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo-bar">Get 3 Samples for the Price of 1! &nbsp;Use code <strong>WPM3FOR1</strong> at checkout</div>
+
+<!-- NAVIGATION -->
+<nav class="site-nav" aria-label="Main navigation">
+  <a href="/" class="nav-brand" aria-label="Wallpaper Masters Home">
+    <img src="images/wallpaper-masters-logo.png" alt="Wallpaper Masters" class="nav-logo" />
+  </a>
+  <ul class="nav-menu" role="list">
+    <li><a href='/patterns'>Patterns</a></li>
+    <li><a href='/patterns'>Gallery</a></li>
+    <li><a href="/murals" class="active">Murals</a></li>
+    <li><a href="/tools">Tools</a></li>
+    <li><a href="/showroom">Showroom</a></li>
+    <li><a href="/about">About</a></li>
+  </ul>
+  <a href="https://wa.me/61413547040" class="nav-quote" target="_blank" rel="noopener">Free Quote</a>
+  <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="mobileMenu" role="dialog" aria-label="Navigation menu">
+  <a href='/patterns'>Patterns</a>
+  <a href='/patterns'>Gallery</a>
+  <a href="/murals">Murals</a>
+  <a href="/tools">Tools</a>
+  <a href="/showroom">Showroom</a>
+  <a href="/about">About</a>
+  <a href="tel:+61413547040">Free Quote</a>
+</div>
+
+<!-- HERO -->
+<header class="m-hero">
+  <div class="m-hero-left">
+    <p class="section-label">Custom Murals &amp; Wallpaper</p>
+    <h1>Custom-Printed Wallpapers and <em>Murals</em> Specialist</h1>
+    <p>Wallpaper Masters is a leading custom wallpaper specialist in Australia. We print premium murals and wallpaper to your exact wall dimensions &mdash; right here in Sydney.</p>
+    <p>Available in peel &amp; stick and paste-the-wall. Elevate your space with premium designer wallpaper.</p>
+    <div class="m-hero-actions">
+      <a class='btn-fill' href='/patterns'>Browse Designs
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+      <a href="https://wa.me/61413547040" class="btn-ghost" target="_blank" rel="noopener">Get a Free Quote</a>
+    </div>
+  </div>
+  <div class="m-hero-right">
+    <img src="images/murals/asian-angel-1.jpg" alt="Asian Angel Japanese chinoiserie wallpaper mural in a modern living room" loading="eager" />
+  </div>
+</header>
+
+<!-- FEATURE STRIP -->
+<section class="features" aria-label="Why our wallpaper">
+  <div class="features-grid">
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13c0-5 7-10 7-10s7 5 7 10a7 7 0 0 1-7 7z"/><path d="M11 20v-7"/></svg></div>
+      <div><div class="feature-title">Eco-friendly Inks</div><div class="feature-sub">Water-based ink</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div><div class="feature-title">Free Shipping</div><div class="feature-sub">Free shipping in Australia</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 3-7 7-3-3 7-7z"/><path d="M8 9l-5 9 9-5"/><path d="M14 5l5 5"/></svg></div>
+      <div><div class="feature-title">Easy to Install</div><div class="feature-sub">Install it by yourself</div></div>
+    </div>
+    <div class="feature">
+      <div class="feature-icon"><svg viewBox="0 0 24 24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></div>
+      <div><div class="feature-title">Print</div><div class="feature-sub">Printed in Sydney</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div class="wrap reveal">
+    <p class="section-label center">Our Wallpaper</p>
+    <h2 class="section-heading">Beautiful, Custom-Made Wallpaper</h2>
+    <p>At Wallpaper Masters, we offer eco-friendly and sustainable wallpapers that are easy to apply and durable.</p>
+    <p>At Wallpaper Masters, we can help you to realise your dream with our beautiful, custom-made wallpapers.</p>
+  </div>
+</section>
+
+<!-- COLLECTIONS -->
+<section class="collections">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center;">
+      <p class="section-label center">Explore Our Wallpaper</p>
+      <h2 class="section-heading">Have a Look at Some of Our Best Styles</h2>
+    </div>
+    <div class="collections-grid reveal reveal-delay-1">
+      <a class='collection-card' href='/patterns'>
+        <img src="images/murals/banana-leaf-1.jpg" alt="Patterns collection wallpaper" loading="lazy" />
+        <span class="collection-label">Patterns<span>Shop the range</span></span>
+      </a>
+      <a class='collection-card' href='/patterns'>
+        <img src="images/murals/mural-collection.jpg" alt="Murals collection wallpaper" loading="lazy" />
+        <span class="collection-label">Murals<span>Shop the range</span></span>
+      </a>
+      <a class='collection-card' href='/patterns'>
+        <img src="images/murals/kids-forest.jpg" alt="Kids wallpaper collection" loading="lazy" />
+        <span class="collection-label">Kids<span>Shop the range</span></span>
+      </a>
+      <a class='collection-card' href='/patterns'>
+        <img src="images/murals/eternal-jardin-1.jpg" alt="Designer wallpaper collection" loading="lazy" />
+        <span class="collection-label">Designer<span>Shop the range</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TOP SELLERS / TRENDING -->
+<section class="products" id="trending">
+  <div class="wrap">
+    <div class="products-head reveal">
+      <div>
+        <p class="section-label">Trending This Week</p>
+        <h2 class="section-heading">Top Sellers</h2>
+      </div>
+      <a class='btn-ghost' href='/patterns'>Shop All</a>
+    </div>
+    <div class="products-grid reveal reveal-delay-1">
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/banana-leaf-1.jpg" alt="Banana leaf wallpaper with beige leaf pattern" loading="lazy" />
+          <img src="images/murals/banana-leaf-2.jpg" alt="Banana leaf wallpaper pattern detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Banana Leaf Wallpaper</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/soft-linen-1.jpg" alt="Soft linen textured wallpaper in beige bedroom" loading="lazy" />
+          <img src="images/murals/soft-linen-2.jpg" alt="Solid light beige textured wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Soft Linen &ndash; Textured Wallpaper in Beige</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/hand-painted-stripes-1.jpg" alt="Hand-painted stripe wallpaper in a coastal bedroom" loading="lazy" />
+          <img src="images/murals/hand-painted-stripes-2.jpg" alt="Hand-painted stripes wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Hand-Painted Stripes &ndash; Wallpaper in Multi Colours</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/soft-sand-stripe-1.jpg" alt="Soft sand stripe wallpaper in warm neutrals" loading="lazy" />
+          <img src="images/murals/soft-sand-stripe-2.jpg" alt="Soft sand stripe wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Soft Sand Stripe &ndash; Wallpaper in Warm Neutrals</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/falling-willow-1.jpg" alt="Falling Willow Veil botanical mural in a spa bathroom" loading="lazy" />
+          <img src="images/murals/falling-willow-2.jpg" alt="Falling Willow Veil botanical mural detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Falling Willow Veil &ndash; Botanical Mural</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/nordic-linework-1.jpg" alt="Nordic Linework geometric wallpaper in black and sage" loading="lazy" />
+          <img src="images/murals/nordic-linework-2.jpg" alt="Nordic Linework geometric wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Nordic Linework &ndash; Geometric Wallpaper in Black &amp; Sage</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/golden-tropics-1.jpg" alt="Golden Tropics botanical parrot wallpaper in a kitchen" loading="lazy" />
+          <img src="images/murals/golden-tropics-2.jpg" alt="Golden Tropics tropical wallpaper detail with birds" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Golden Tropics &ndash; Botanical Parrot Wallpaper in Beige &amp; Gray</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/eternal-jardin-1.jpg" alt="Eternal Jardin floral mural in a dark dining room" loading="lazy" />
+          <img src="images/murals/eternal-jardin-2.jpg" alt="Eternal Jardin floral mural detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Eternal Jardin &ndash; Floral Mural</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOTANICAL BAND -->
+<section class="band">
+  <div class="band-img">
+    <img src="images/murals/hanging-greenery-1.jpg" alt="Hanging greenery soft botanical vine mural in a living room" loading="lazy" />
+  </div>
+  <div class="band-text reveal">
+    <p class="section-label">Botanical Wallpaper</p>
+    <h2 class="section-heading">Bring Nature-Inspired <em>Wonder</em> Into Your Space</h2>
+    <p>Bring calm, charm and nature-inspired wonder into your space with beautifully illustrated wallpaper designs. From soft botanical vines to lush leaf murals, our botanical range turns any wall into a living feature.</p>
+    <div class="m-hero-actions">
+      <a class='btn-fill' href='/patterns'>Explore Botanicals
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- NEW DESIGNS -->
+<section class="products" id="new-designs" style="background: var(--ivory);">
+  <div class="wrap">
+    <div class="products-head reveal">
+      <div>
+        <p class="section-label">Get the Look</p>
+        <h2 class="section-heading">New Designs</h2>
+      </div>
+      <a class='btn-ghost' href='/patterns'>Shop All</a>
+    </div>
+    <div class="products-grid reveal reveal-delay-1">
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/asian-angel-2.jpg" alt="Asian Angel Japanese chinoiserie wallpaper mural" loading="lazy" />
+          <img src="images/murals/asian-angel-1.jpg" alt="Asian Angel chinoiserie mural in a living room" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Asian Angel &ndash; Japanese Chinoiserie Wallpaper Mural</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/floral-white-1.jpg" alt="Watercolour leaf branch wallpaper in a home office" loading="lazy" />
+          <img src="images/murals/floral-white-2.jpg" alt="Watercolour leaf branch wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Watercolour Leaf Branch Wallpaper</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/toile-blue-1.jpg" alt="Vintage garden floral toile wallpaper" loading="lazy" />
+          <img src="images/murals/toile-blue-2.jpg" alt="Vintage garden floral toile wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Vintage Garden Floral Toile Wallpaper</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/antique-scrollwork.jpg" alt="Antique scrollwork damask wallpaper" loading="lazy" />
+          <img src="images/murals/texture-gold.jpg" alt="Gold textured wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Antique Scrollwork</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/brick-red.jpg" alt="Modern interior with brick wallpaper" loading="lazy" />
+          <img src="images/murals/checked-green.jpg" alt="Green and white checked wallpaper" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Amber Terrain</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/wavy-orange.jpg" alt="Colourful wavy pattern wallpaper in a bedroom" loading="lazy" />
+          <img src="images/murals/geometric-black.jpg" alt="Geometric black wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Abstract Painterly Strokes</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/autumn-farm.jpg" alt="Autumn on the farm striped wallpaper" loading="lazy" />
+          <img src="images/murals/stripe-blue.jpg" alt="Blue stripe wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Amber Candy Stripe</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+      <a href="https://wa.me/61413547040" class="product-card" target="_blank" rel="noopener">
+        <div class="product-img">
+          <img src="images/murals/botanical-white-1.jpg" alt="Soft white botanical wallpaper in a bedroom" loading="lazy" />
+          <img src="images/murals/botanical-white-2.jpg" alt="Soft white botanical wallpaper detail" class="product-img-hover" loading="lazy" />
+        </div>
+        <div class="product-info">
+          <div class="product-name">Ethereal Forest Canopy &ndash; Botanical Mural in Soft White</div>
+          <div class="product-price">From <strong>$12.00</strong></div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- TRADE PROGRAM -->
+<section class="trade" id="trade">
+  <div class="trade-inner">
+    <div class="reveal">
+      <p class="section-label">Trade Program</p>
+      <h2 class="section-heading">Wallpaper Masters Trade Program</h2>
+      <p class="trade-lead">Partner with a local manufacturer that understands your deadlines, your clients and your standards. Join our trade program for the support and pricing your projects deserve.</p>
+      <div class="m-hero-actions">
+        <a href="https://wa.me/61413547040" class="btn-fill" target="_blank" rel="noopener">Become a Trade Partner
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+      </div>
+    </div>
+    <ul class="trade-benefits reveal reveal-delay-1">
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Exclusive trade pricing</li>
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority production</li>
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Dedicated account support</li>
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Custom printing</li>
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Free sample kits</li>
+      <li><svg viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Job-site delivery options</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CUSTOM DESIGN -->
+<section class="custom">
+  <div class="custom-img">
+    <img src="images/murals/custom-design-1.jpg" alt="Custom designed wallpaper feature wall" loading="lazy" />
+  </div>
+  <div class="custom-text reveal">
+    <p class="section-label">Custom Design</p>
+    <h2 class="section-heading">Print Your Own <em>Unique</em> Design</h2>
+    <p>If you want to print your own and unique design, you can do it &mdash; just email us. Personalise wallpaper, your way: we design, you enjoy.</p>
+    <a href="mailto:info@wallpapermasters.com.au" class="btn-fill">Email Us
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- GUIDES / PERSONALISE -->
+<section class="guides">
+  <div class="wrap">
+    <div class="guides-head reveal">
+      <p class="section-label center">Personalise Wallpaper</p>
+      <h2 class="section-heading">Personalise Wallpaper, Your Way</h2>
+    </div>
+    <div class="guides-grid reveal reveal-delay-1">
+      <a href="https://wa.me/61413547040" class="guide-card" target="_blank" rel="noopener">
+        <img src="images/murals/how-to-remove.jpg" alt="Person removing wallpaper with a scraper" loading="lazy" />
+        <div class="guide-caption">
+          <h3>How to Remove</h3>
+          <p>Learn how to remove wallpaper safely and cleanly without damaging your walls.</p>
+        </div>
+      </a>
+      <a href="https://wa.me/61413547040" class="guide-card" target="_blank" rel="noopener">
+        <img src="images/murals/how-to-measure.jpg" alt="Measuring a wall for wallpaper" loading="lazy" />
+        <div class="guide-caption">
+          <h3>How to Measure</h3>
+          <p>Make sure your mural fits perfectly from the start.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WE'RE ON GRAM -->
+<section class="gram">
+  <div class="gram-head reveal">
+    <p class="section-label center">We're on Gram</p>
+    <h2 class="section-heading">Follow Our Latest Walls</h2>
+  </div>
+  <div class="gram-grid reveal reveal-delay-1">
+    <a href="https://wa.me/61413547040" target="_blank" rel="noopener"><img src="images/murals/gram-1.jpg" alt="Wallpaper Masters installation" loading="lazy" /></a>
+    <a href="https://wa.me/61413547040" target="_blank" rel="noopener"><img src="images/murals/gram-2.jpg" alt="Wallpaper Masters mural" loading="lazy" /></a>
+    <a href="https://wa.me/61413547040" target="_blank" rel="noopener"><img src="images/murals/gram-3.jpg" alt="Wallpaper Masters feature wall" loading="lazy" /></a>
+    <a href="https://wa.me/61413547040" target="_blank" rel="noopener"><img src="images/murals/gram-4.jpg" alt="Wallpaper Masters wallpaper design" loading="lazy" /></a>
+    <a href="https://wa.me/61413547040" target="_blank" rel="noopener"><img src="images/murals/gram-5.jpg" alt="Wallpaper Masters custom wallpaper" loading="lazy" /></a>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" aria-label="Frequently Asked Questions">
+  <div class="faq-inner">
+    <div class="faq-header reveal">
+      <p class="section-label center">FAQ</p>
+      <h2 class="section-heading">Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-list reveal reveal-delay-1">
+
+      <div class="faq-item">
+        <button class="faq-trigger" aria-expanded="false">
+          <span>Which wallpaper material is suitable for my room?</span>
+          <span class="faq-toggle-icon" aria-hidden="true"><svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p class="faq-answer-inner">Our non-woven and permanent vinyl wallpapers are versatile and durable, making them suitable for almost any room. Removable (self-adhesive) vinyls are not recommended for high-steam areas such as kitchen backsplashes and bathrooms.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" aria-expanded="false">
+          <span>How do I calculate the surface I need to cover?</span>
+          <span class="faq-toggle-icon" aria-hidden="true"><svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p class="faq-answer-inner">Measure the maximum width and height of your wall, then add an extra 5&ndash;10 cm to each measurement to allow for trimming and a perfect fit.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" aria-expanded="false">
+          <span>What about sloping walls?</span>
+          <span class="faq-toggle-icon" aria-hidden="true"><svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p class="faq-answer-inner">For sloping or angled walls, measure the widest and tallest points of the surface. Order to those dimensions and simply trim the excess during installation.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-trigger" aria-expanded="false">
+          <span>Do I need glue to install the wallpaper?</span>
+          <span class="faq-toggle-icon" aria-hidden="true"><svg viewBox="0 0 12 12" stroke-width="1.5" stroke-linecap="round"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><p class="faq-answer-inner">Non-woven wallpaper requires a standard ready-mix adhesive (not included). Self-adhesive vinyls come with the glue pre-applied &mdash; simply peel and stick.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="newsletter-inner reveal">
+    <h2>Unlock 15% OFF Your First Order</h2>
+    <p>Sign up to receive exclusive offers, updates, and promotions.</p>
+    <form class='newsletter-form' method='POST' name='murals-newsletter'>
+      <input type="hidden" name="form-name" value="murals-newsletter" />
+      <p style="display:none;"><label>Don't fill this out: <input name="bot-field" /></label></p>
+      <input type="email" name="email" placeholder="Enter your email" aria-label="Email address" required />
+      <button type="submit">Sign Up</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">Wallpaper Masters</div>
+        <p>
+          <strong style="color: rgba(247,243,236,0.75);">Wallpaper Masters Pty Ltd</strong><br>
+          Sydney's trusted wallpaper supplier and installer since 2006. Premium patterns, expert installation,
+          and custom-printed murals across greater Sydney.
+        </p>
+        <p class="footer-abn">ABN: 25 491 108 839 &middot; Est. 2006</p>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href='/patterns'>Patterns</a></li>
+          <li><a href="/murals">Murals</a></li>
+          <li><a href="/tools">Installation Tools</a></li>
+          <li><a href='/patterns'>Gallery</a></li>
+          <li><a href="mailto:info@wallpapermasters.com.au">Custom Design</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/about">About Us</a></li>
+          <li><a href="/showroom">Showroom</a></li>
+          <li><a href="tel:+61413547040">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><strong style="color: rgba(247,243,236,0.6); font-size: 10.5px; letter-spacing: 0.1em;">SYDNEY</strong></li>
+          <li><a href="tel:+61413547040">0413 547 040 (Bruce)</a></li>
+          <li><a href="/showroom">1 Vinegar Hill Rd<br>Kellyville Ridge NSW 2155</a></li>
+          <li><a href="mailto:info@wallpapermasters.com.au">info@wallpapermasters.com.au</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Wallpaper Masters Pty Ltd (Bruce Choi). All rights reserved.</span>
+      <span>ABN: 25 491 108 839 &middot; Kellyville Ridge NSW 2155 &middot; <a href="tel:+61413547040">0413 547 040</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    var item = btn.closest('.faq-item');
+    var isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(function(el) { el.classList.remove('open'); });
+    if (!isOpen) item.classList.add('open');
+    btn.setAttribute('aria-expanded', String(!isOpen));
+  }
+  document.querySelectorAll('.faq-trigger').forEach(function(btn) {
+    btn.addEventListener('click', function() { toggleFaq(btn); });
+  });
+
+  var hamburger = document.querySelector('.nav-hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function() {
+    var isOpen = mobileMenu.classList.contains('open');
+    mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('active');
+    hamburger.setAttribute('aria-expanded', String(!isOpen));
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(link) {
+    link.addEventListener('click', function() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+
+  var nav = document.querySelector('.site-nav');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 20) { nav.classList.add('scrolled'); } else { nav.classList.remove('scrolled'); }
+  }, { passive: true });
+
+  var revealObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { revealObserver.observe(el); });
+</script>
+
+</body>
+</html>
