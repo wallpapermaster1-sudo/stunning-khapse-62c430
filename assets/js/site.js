@@ -13,6 +13,15 @@ const SITE = {
   // Office / general enquiries
   office: { label: '(+61) 02 7264 1208', tel: '+61272641208' },
 
+  // Product-inquiry representative — all product questions go to Bruce
+  contact: {
+    name: 'Bruce',
+    role: 'Product Inquiries',
+    phoneLabel: '(+61) 0413 547 040',
+    tel: '+61413547040',
+    email: 'wallpapermaster1@gmail.com',
+  },
+
   // Head office / postal address (shown in the footer)
   officeAddress: {
     line1: '1503/1 Mahogany Avenue',
@@ -22,15 +31,15 @@ const SITE = {
   // Wallpaper display showroom
   showroomAddress: {
     line1: '1 Vinegar Hill Road',
-    line2: 'Kellyville Ridge, NSW',
+    line2: 'Kellyville Ridge, NSW 2155',
   },
 
   // Top navigation (single main page uses in-page anchors)
   nav: [
     { label: 'Collections', href: '#collections' },
-    { label: 'Featured', href: '#featured' },
     { label: 'Showroom', href: '#showroom' },
     { label: 'FAQ', href: '#faq' },
+    { label: 'Inquiries', href: '#inquiries' },
     { label: 'Contact', href: '#contact' },
   ],
 };
@@ -81,7 +90,7 @@ function renderHeader() {
 }
 
 function renderFooter() {
-  const o = SITE.office, oa = SITE.officeAddress, sa = SITE.showroomAddress;
+  const o = SITE.office, c = SITE.contact, oa = SITE.officeAddress, sa = SITE.showroomAddress;
   return `
   <footer class="site-footer" id="contact">
     <div class="footer-inner">
@@ -103,11 +112,14 @@ function renderFooter() {
           <h4>Enquiries</h4>
           <p class="footer-label">Office</p>
           <p class="footer-office"><a href="tel:${o.tel}">${o.label}</a></p>
+          <p class="footer-label" style="margin-top:16px;">${c.role} &mdash; ${c.name}</p>
+          <p class="footer-office"><a href="tel:${c.tel}">${c.phoneLabel}</a></p>
+          <p class="footer-office"><a href="mailto:${c.email}">${c.email}</a></p>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="footer-year"></span> ${SITE.name}. Display &amp; showroom only &mdash; no online sales.</span>
-        <span><a href="tel:${o.tel}">${o.label}</a></span>
+        <span>${c.name}: <a href="tel:${c.tel}">${c.phoneLabel}</a> &middot; <a href="mailto:${c.email}">${c.email}</a></span>
       </div>
     </div>
   </footer>`;
