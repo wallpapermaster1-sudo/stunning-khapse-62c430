@@ -70,6 +70,39 @@ img { max-width: 100%; }
   background: var(--bronze); transition: width .3s cubic-bezier(.22,1,.36,1); }
 .nav-menu a:hover, .nav-menu a[aria-current="page"] { color: var(--bronze); }
 .nav-menu a:hover::after, .nav-menu a[aria-current="page"]::after { width: 100%; }
+
+/* ── Mega-menu ── */
+.nav-menu .has-mega { position: static; }
+.mega-trigger {
+  display: inline-flex; align-items: center; gap: 6px; background: none; border: none; cursor: pointer;
+  font-family: 'Outfit', sans-serif; font-size: 12.5px; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--charcoal-light); transition: color .25s ease;
+}
+.mega-trigger svg { transition: transform .3s ease; }
+.has-mega:hover .mega-trigger, .has-mega.open .mega-trigger { color: var(--bronze); }
+.has-mega:hover .mega-trigger svg, .has-mega.open .mega-trigger svg { transform: rotate(180deg); }
+.mega-panel {
+  position: absolute; top: var(--nav-h); left: 0; right: 0;
+  background: var(--white); border-top: 1px solid var(--ivory-dark);
+  box-shadow: 0 24px 48px rgba(28,25,22,.10);
+  opacity: 0; visibility: hidden; transform: translateY(-8px);
+  transition: opacity .25s ease, transform .25s ease, visibility .25s;
+}
+.has-mega:hover .mega-panel, .has-mega.open .mega-panel { opacity: 1; visibility: visible; transform: translateY(0); }
+.mega-inner {
+  max-width: var(--maxw); margin: 0 auto; padding: 40px var(--side-pad) 48px;
+  display: grid; grid-template-columns: 1fr 2fr 1fr 1fr; gap: 40px;
+}
+.mega-col h4 { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--ivory-mid); }
+.mega-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.mega-col ul.mega-list-multi { display: block; column-count: 2; column-gap: 28px; }
+.mega-col ul.mega-list-multi li { break-inside: avoid; margin-bottom: 9px; }
+.mega-col a { font-size: 13.5px; font-weight: 400; letter-spacing: 0; text-transform: none;
+  color: var(--charcoal-light); text-decoration: none; }
+.mega-col a::after { display: none; }
+.mega-col a:hover { color: var(--bronze); }
+
 .nav-cta {
   background: var(--charcoal); color: var(--ivory); padding: 11px 26px; font-size: 12px;
   font-weight: 500; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
@@ -88,11 +121,21 @@ img { max-width: 100%; }
 .nav-hamburger.active span:nth-child(3) { top: 11px; transform: rotate(-45deg); }
 .mobile-overlay { display: none; position: fixed; inset: 0; z-index: 105;
   background: rgba(247,243,236,.98); backdrop-filter: blur(20px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  flex-direction: column; overflow-y: auto; padding: calc(var(--nav-h) + 12px) var(--side-pad) 48px; }
 .mobile-overlay.open { display: flex; }
-.mobile-overlay a { font-family: 'Playfair Display', serif; font-size: 26px; color: var(--charcoal);
-  text-decoration: none; }
-.mobile-overlay a:hover { color: var(--bronze); }
+.mobile-inner { width: 100%; max-width: 560px; margin: 0 auto; }
+.mobile-group { margin-bottom: 26px; }
+.mobile-group h4 { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--bronze); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--ivory-dark); }
+.mobile-group a { display: block; font-family: 'Outfit', sans-serif; font-size: 15px; font-weight: 300;
+  color: var(--charcoal); text-decoration: none; padding: 7px 0; }
+.mobile-group a:hover { color: var(--bronze); }
+
+/* Empty-category note */
+.empty-note { grid-column: 1 / -1; background: var(--ivory-mid); border-left: 3px solid var(--bronze);
+  padding: 20px 24px; font-size: 14.5px; color: var(--text-secondary); font-weight: 300; line-height: 1.7; }
+.empty-note a { color: var(--bronze); text-decoration: none; font-weight: 500; }
+
 
 /* ── Shared section bits ── */
 .section-label { font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;

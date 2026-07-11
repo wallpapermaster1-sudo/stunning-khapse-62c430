@@ -33,11 +33,12 @@ const SITE = {
     line2: 'Kellyville Ridge, NSW',
   },
 
-  // Primary navigation. Add/remove/reorder items here — applies to every page.
-  nav: [
-    { label: 'Home', href: '/' },
-    { label: 'Collections', href: '/collections/' },
+  // Core pages (shown alongside the Wallpaper mega-menu, in the "Visit"
+  // column, and in the footer). The big browse taxonomy lives in
+  // assets/js/categories.js.
+  coreNav: [
     { label: 'Gallery', href: '/gallery/' },
+    { label: 'Collections', href: '/collections/' },
     { label: 'Murals', href: '/murals/' },
     { label: 'Showroom', href: '/showroom/' },
     { label: 'About', href: '/about/' },
@@ -69,28 +70,71 @@ function logoMarkup(extraClass) {
 }
 
 /* ---------------------------------------------------------------------------
-   Header / navigation
+   Header / navigation — a mega-menu built from the category taxonomy
+   (assets/js/categories.js) plus the standalone top-level links.
    --------------------------------------------------------------------------- */
-function renderHeader() {
-  const here = location.pathname.replace(/index\.html$/, '') || '/';
-  const links = SITE.nav.map(function (item) {
-    const path = item.href.replace(/index\.html$/, '') || '/';
-    const active = path === here ? ' aria-current="page"' : '';
-    return `<li><a href="${item.href}"${active}>${item.label}</a></li>`;
+function megaColumnsMarkup() {
+  const groups = (window.TAXONOMY ? TAXONOMY.groups : []).map(function (g) {
+    const links = g.items.map(function (label) {
+      return `<li><a href="/${g.prefix}/${slugify(label)}/">${label}</a></li>`;
+    }).join('');
+    return `
+      <div class="mega-col">
+        <h4>${g.title}</h4>
+        <ul class="${g.prefix === 'style' ? 'mega-list-multi' : ''}">${links}</ul>
+      </div>`;
   }).join('');
 
+  const visit = SITE.coreNav.map(function (i) {
+    return `<li><a href="${i.href}">${i.label}</a></li>`;
+  }).join('');
+
+  return groups + `
+      <div class="mega-col">
+        <h4>Visit</h4>
+        <ul>${visit}</ul>
+      </div>`;
+}
+
+function topLevelLinksMarkup() {
+  return (window.TAXONOMY ? TAXONOMY.topLevel : []).map(function (label) {
+    return `<li><a href="/${slugify(label)}/">${label}</a></li>`;
+  }).join('');
+}
+
+function renderHeader() {
   return `
   <nav class="site-nav" aria-label="Main navigation">
     ${logoMarkup('nav-brand')}
-    <ul class="nav-menu" role="list">${links}</ul>
+    <ul class="nav-menu" role="list">
+      <li class="has-mega">
+        <button class="mega-trigger" aria-expanded="false" aria-haspopup="true">
+          ${window.TAXONOMY ? TAXONOMY.megaLabel : 'Wallpaper'}
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 3.5 5 6.5 8 3.5"/></svg>
+        </button>
+        <div class="mega-panel" role="menu">
+          <div class="mega-inner">${megaColumnsMarkup()}</div>
+        </div>
+      </li>
+      ${topLevelLinksMarkup()}
+    </ul>
     <a href="/contact/" class="nav-cta">Enquire</a>
     <button class="nav-hamburger" aria-label="Toggle menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
   </nav>
   <div class="mobile-overlay" id="mobileMenu" role="dialog" aria-label="Navigation menu">
-    ${SITE.nav.map(function (i) { return `<a href="${i.href}">${i.label}</a>`; }).join('')}
-    <a href="/contact/">Enquire</a>
+    <div class="mobile-inner">
+      ${(window.TAXONOMY ? TAXONOMY.groups : []).map(function (g) {
+        return `<div class="mobile-group"><h4>${g.title}</h4>` +
+          g.items.map(function (l) { return `<a href="/${g.prefix}/${slugify(l)}/">${l}</a>`; }).join('') +
+          `</div>`;
+      }).join('')}
+      <div class="mobile-group"><h4>More</h4>` +
+        topLevelLinksMarkup().replace(/<li>/g, '').replace(/<\/li>/g, '') +
+        SITE.coreNav.map(function (i) { return `<a href="${i.href}">${i.label}</a>`; }).join('') +
+      `<a href="/contact/">Enquire</a></div>
+    </div>
   </div>`;
 }
 
@@ -100,10 +144,12 @@ function renderHeader() {
 function renderFooter() {
   const c = SITE.contact, o = SITE.office;
   const oa = SITE.officeAddress, sa = SITE.showroomAddress;
-  const navCols = SITE.nav
-    .filter(function (i) { return i.href !== '/'; })
+  const navCols = SITE.coreNav
     .map(function (i) { return `<li><a href="${i.href}">${i.label}</a></li>`; })
-    .join('');
+    .join('') +
+    (window.TAXONOMY ? TAXONOMY.topLevel.map(function (label) {
+      return `<li><a href="/${slugify(label)}/">${label}</a></li>`;
+    }).join('') : '');
 
   return `
   <footer class="site-footer">
@@ -165,6 +211,26 @@ function initSite() {
     path.forEach(function (k) { val = val && val[k]; });
     if (typeof val === 'string') el.textContent = val;
   });
+
+  // Mega-menu (click / keyboard toggle; hover handled by CSS on desktop)
+  const megaTrigger = document.querySelector('.mega-trigger');
+  const hasMega = document.querySelector('.has-mega');
+  if (megaTrigger && hasMega) {
+    megaTrigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      const open = hasMega.classList.toggle('open');
+      megaTrigger.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', function (e) {
+      if (!hasMega.contains(e.target)) {
+        hasMega.classList.remove('open');
+        megaTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { hasMega.classList.remove('open'); megaTrigger.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 
   // Mobile menu
   const hamburger = document.querySelector('.nav-hamburger');
