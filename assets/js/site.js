@@ -171,8 +171,6 @@ function initSite() {
   }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
   document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
 
-  if (window.renderGalleries) window.renderGalleries();
-
   // FAQ accordion
   document.querySelectorAll('.faq-trigger').forEach(function (btn) {
     btn.addEventListener('click', function () {
