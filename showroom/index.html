@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Showroom &amp; Locations | Wallpaper Sydney</title>
+  <meta name="description" content="Visit the Wallpaper Sydney display showroom at 1 Vinegar Hill Road, Kellyville Ridge NSW. Head office at 1503/1 Mahogany Avenue, Macquarie Park NSW 2113." />
+  <link rel="canonical" href="https://wallpapersydney.com/showroom/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+
+<div data-site-header></div>
+
+<section class="page-hero">
+  <p class="section-label">Showroom &amp; Locations</p>
+  <h1>Come <em>See It</em> in Person</h1>
+  <p>Wallpaper is best experienced at full scale. Visit our display showroom to take in the
+     collection, and reach our head office for general enquiries.</p>
+</section>
+
+<section class="split">
+  <div class="split-inner">
+    <div class="split-content reveal">
+      <p class="section-label">Display Showroom</p>
+      <h2 class="section-heading">Wallpaper <em>Display Showroom</em></h2>
+      <p class="split-desc">Our showroom is where the collection comes to life — designs shown large,
+        on the wall, in real light so you can see texture, colour and scale exactly as they'll appear
+        in your own home.</p>
+      <div class="info-list">
+        <div class="info-row">
+          <div>
+            <div class="info-label">Showroom Address</div>
+            <div class="info-val" id="showroom-addr"></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">Office Line</div>
+            <div class="info-val"><a href="tel:+61272641208" data-site="office.label"></a></div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div>
+            <div class="info-label">Product &amp; Sales</div>
+            <div class="info-val"><a href="tel:+61413547040">Bruce &mdash; <span data-site="contact.phoneLabel"></span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="split-img"><img src="/assets/img/gallery/wallpaper-03.jpg" alt="Wallpaper on display in the Wallpaper Sydney showroom" loading="lazy" /></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="max-width:var(--maxw);">
+    <div style="text-align:center;margin-bottom:48px;">
+      <p class="section-label center reveal">Our Locations</p>
+      <h2 class="section-heading reveal reveal-delay-1">Where to Find Us</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>Display Showroom</h3>
+        <div class="role">Visit &amp; Browse</div>
+        <div class="contact-line"><span class="clabel">Address</span><span class="cval" id="showroom-addr-2"></span></div>
+        <div class="contact-line"><span class="clabel">Office</span><a href="tel:+61272641208" data-site="office.label"></a></div>
+      </div>
+      <div class="contact-card reveal reveal-delay-1">
+        <h3>Head Office</h3>
+        <div class="role">Postal &amp; Admin</div>
+        <div class="contact-line"><span class="clabel">Address</span><span class="cval" id="office-addr"></span></div>
+        <div class="contact-line"><span class="clabel">Office</span><a href="tel:+61272641208" data-site="office.label"></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="cta-inner reveal">
+    <h2>Planning a Visit?</h2>
+    <p>Bruce can help you make the most of your time in the showroom.</p>
+    <div class="cta-buttons">
+      <a href="/contact/" class="btn-dark">Contact Bruce</a>
+      <a href="/collections/" class="btn-dark btn-dark--outline">Preview Collections</a>
+    </div>
+  </div>
+</div>
+
+<div data-site-footer></div>
+
+<script src="/assets/js/data.js"></script>
+<script src="/assets/js/site.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var sa = SITE.showroomAddress, oa = SITE.officeAddress;
+    var sHtml = sa.line1 + '<br>' + sa.line2;
+    var oHtml = oa.line1 + '<br>' + oa.line2;
+    var s1 = document.getElementById('showroom-addr'); if (s1) s1.innerHTML = sHtml;
+    var s2 = document.getElementById('showroom-addr-2'); if (s2) s2.innerHTML = sHtml;
+    var o1 = document.getElementById('office-addr'); if (o1) o1.innerHTML = oHtml;
+  });
+</script>
+</body>
+</html>
