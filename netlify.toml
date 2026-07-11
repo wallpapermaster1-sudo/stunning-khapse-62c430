@@ -1,20 +1,5 @@
-# Wallpaper Sydney — Netlify configuration
-# Static HTML site. No build step required.
+# Wallpaper Sydney configuration
+# Blank site — no build step, no assets.
 
 [build]
   publish = "."
-
-[[headers]]
-  for = "/assets/img/*"
-  [headers.values]
-    Cache-Control = "public, max-age=2592000"
-
-[[headers]]
-  for = "/assets/css/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
-
-[[headers]]
-  for = "/assets/js/*"
-  [headers.values]
-    Cache-Control = "public, max-age=604800"
